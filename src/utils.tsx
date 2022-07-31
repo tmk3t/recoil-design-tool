@@ -30,7 +30,7 @@ export function useDebounce<TArgs extends unknown[]>(set: (...args: TArgs) => vo
 
     return (...args: TArgs) => {
         clearTimeout(mouseDownTimeout.current)
-        mouseDownTimeout.current = setTimeout(() => set(...args), duration)
+        mouseDownTimeout.current = window.setTimeout(() => set(...args), duration)
     }
 }
 

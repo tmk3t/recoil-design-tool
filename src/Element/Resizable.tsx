@@ -5,7 +5,7 @@ import {useRecoilState, useRecoilValue} from 'recoil'
 import {elementState, isSelectedState} from './elementState'
 import {colors} from '../ui/constants'
 
-export const Resizable: React.FC<{id: number}> = ({children, id}) => {
+export const Resizable: React.FC<{children: React.ReactNode; id: number}> = ({children, id}) => {
     const [element, setElement] = useRecoilState(elementState(id))
     const isSelected = useRecoilValue(isSelectedState(id))
 

@@ -14,7 +14,7 @@ export const Input = styled.input`
     font-size: 16px;
 `
 
-export const InputGroup: React.FC = ({children}) => {
+export const InputGroup: React.FC<{children: React.ReactNode}> = ({children}) => {
     const childCount = React.Children.count(children)
 
     return (

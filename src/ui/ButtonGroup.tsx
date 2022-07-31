@@ -1,6 +1,6 @@
 import React from 'react'
 
-export const ButtonGroup: React.FC = ({children}) => {
+export const ButtonGroup: React.FC<{children: React.ReactNode}> = ({children}) => {
     const childCount = React.Children.count(children)
 
     return (

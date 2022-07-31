@@ -38,6 +38,7 @@ const InnerContainer = styled.div`
 type ElementProps = {
     id: number
     style?: React.CSSProperties
+    children: React.ReactNode
 }
 
 /**

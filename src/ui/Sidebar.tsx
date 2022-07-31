@@ -11,7 +11,7 @@ export const Sidebar = styled.div`
     padding: 20px;
 `
 
-export const SidebarSection: React.FC<{title: string}> = ({title, children}) => (
+export const SidebarSection: React.FC<{title: string, children: React.ReactNode}> = ({title, children}) => (
     <div style={{marginBottom: 30}}>
         <Title>{title}</Title>
         <InputGroup>{children}</InputGroup>

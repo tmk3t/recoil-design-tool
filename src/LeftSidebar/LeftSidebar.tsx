@@ -8,7 +8,6 @@ import {useInsertElement} from './useInsertElement'
 
 export const LeftSidebar: React.FC = () => {
     const insertElement = useInsertElement()
-
     return (
         <Sidebar>
             <Title>Insert</Title>

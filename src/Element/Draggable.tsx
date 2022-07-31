@@ -7,6 +7,7 @@ type DraggableProps = {
     id: number
     mouseDown: boolean
     setMouseDown: (mouseDown: boolean) => void
+    children: React.ReactNode
 }
 
 export const Draggable: React.FC<DraggableProps> = ({id, mouseDown, setMouseDown, children}) => {
