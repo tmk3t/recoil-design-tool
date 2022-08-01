@@ -6,6 +6,8 @@ import {RightSidebar} from './RightSidebar/RightSidebar'
 import {GlobalStyles} from './ui/GlobalStyles'
 import {RecoilRoot} from 'recoil'
 import {CenteredLoading} from './ui/CenteredLoading'
+import {SectionLayout} from './ui/SectionLayout'
+import { Delimiters } from './Delimiters'
 
 const AppContainer = styled.div`
     display: flex;
@@ -22,13 +24,7 @@ const AppColumns = styled.div`
 const App: React.FC = () => (
     <Suspense fallback={<CenteredLoading />}>
         <AppContainer>
-            {/* <TopBanner /> */}
-            <AppColumns>
-                <LeftSidebar />
-                <Canvas />
-                <RightSidebar />
-            </AppColumns>
-            {/* <BottomBanner /> */}
+            <SectionLayout inserter={<LeftSidebar />} editor={<LeftSidebar />} renderer={<Canvas />} />
         </AppContainer>
     </Suspense>
 )
