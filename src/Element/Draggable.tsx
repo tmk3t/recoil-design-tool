@@ -10,7 +10,10 @@ type DraggableProps = {
     children: React.ReactNode
 }
 
-export const Draggable: React.FC<DraggableProps> = ({id, mouseDown, setMouseDown, children}) => {
+export const Draggable: React.FC<DraggableProps> = ({
+    // id, mouseDown, setMouseDown,
+    children
+}) => {
     const selectedElementIds = useRecoilValue(selectedElementIdsState)
 
     const setElements = useRecoilCallback(
