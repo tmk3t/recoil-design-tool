@@ -6,6 +6,10 @@ import {RightSidebar} from './RightSidebar/RightSidebar'
 import {GlobalStyles} from './ui/GlobalStyles'
 import {RecoilRoot} from 'recoil'
 import {CenteredLoading} from './ui/CenteredLoading'
+import MoveableWrapper from './Element/MoveableEx'
+import Moveables from './Element/Moveables'
+import Move from './Element/Moveable'
+import { Ms } from './Element/Ms'
 
 const AppContainer = styled.div`
     display: flex;
@@ -39,6 +43,7 @@ const App: React.FC = () => (
  */
 const Root = () => (
     <RecoilRoot>
+        {/* <Ms /> */}
         <App />
         <GlobalStyles />
     </RecoilRoot>

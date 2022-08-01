@@ -7,6 +7,8 @@ import {elementsState, selectedElementIdsState} from './Element/elementState'
 const CanvasContainer = styled.div`
     flex: 1;
     position: relative;
+    width:100vh;
+    height:100vh;
 `
 
 export const Canvas: React.FC = () => {

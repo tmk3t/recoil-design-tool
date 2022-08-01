@@ -29,6 +29,7 @@
         "react-resizable": "^3.0.4",
         "react-scripts": "5.0.1",
         "recoil": "^0.7.4",
+        "scenejs": "^1.6.0",
         "styled-components": "^5.3.5",
         "typescript": "~4.7.4",
         "use-onclickoutside": "^0.4.1"
