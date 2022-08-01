@@ -12,6 +12,8 @@ export const elementsState = atom<number[]>({
 })
 
 export type CommonState = {
+    renderId: string
+    text?: string
     style: {
         top: number
         left: number
@@ -30,8 +32,12 @@ type ImageState = {
     src: string
     seed: number
 }
+type ArrowState = {
+    type: 'arrow'
+    src:string
+}
 
-export type ElementState = CommonState & (RectangleState | ImageState)
+export type ElementState = CommonState & (RectangleState | ImageState | ArrowState)
 
 export const defaultStyle = {
     top: 20,
@@ -48,6 +54,8 @@ export const defaultStyle = {
 export const elementState = atomFamily<ElementState, number>({
     key: 'element',
     default: () => ({
+        renderId: "qwerty",
+        text:"graph",
         type: 'rectangle',
         style: defaultStyle,
         color: randomMC.getColor({shades: ['500']}),
@@ -61,6 +69,7 @@ export const selectedElementIdsState = atom<number[]>({
     key: 'selectedElementId',
     default: [],
 })
+
 
 /**
  * A selector that returns the selected Element's state.

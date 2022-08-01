@@ -3,8 +3,9 @@ import {useRecoilValue} from 'recoil'
 import {elementState} from './elementState'
 import {ElementContainer} from './ElementContainer'
 import hexToRgba from 'hex-to-rgba'
-import {Image} from './Image'
+import {Image} from './ElementAttributes/Image'
 import {ElementFallback} from './ElementFallback'
+import { SVG } from './ElementAttributes/svg'
 
 export const Element: React.FC<{id: number}> = ({id}) => {
     const element = useRecoilValue(elementState(id))
@@ -13,7 +14,9 @@ export const Element: React.FC<{id: number}> = ({id}) => {
     return (
         <ElementContainer id={id} style={{backgroundColor}}>
             <Suspense fallback={<ElementFallback />}>
-                <Image id={id} />
+                {element.type === 'image' && <Image id={id} />}
+                {element.type === 'arrow' && <SVG id={id} />}
+
             </Suspense>
         </ElementContainer>
     )
