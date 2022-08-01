@@ -1,7 +1,7 @@
 import React, {useEffect} from 'react'
 import {useRecoilValue, selectorFamily, useSetRecoilState} from 'recoil'
-import {elementState} from './elementState'
-import {getImageDimensions} from '../utils'
+import {elementState} from '../elementState'
+import {getImageDimensions} from '../../utils'
 
 type ImageProps = {
     id: number
