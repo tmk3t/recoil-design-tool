@@ -91,7 +91,7 @@ export const SectionLayout = ({
                         flexDirection: 'column',
                         // display: 'grid',
                         // gridTemplateColumns: `repeat(2, minmax(0, 1fr))`,
-                        width: `${layout.inserter.width}%`,
+                        width: `${layout.inserter.width}px`,
                         height: `100%`,
                     }}
                 >
