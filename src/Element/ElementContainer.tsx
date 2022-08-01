@@ -1,7 +1,6 @@
 import React, {useState} from 'react'
 import styled, {css} from 'styled-components'
 import {useSetRecoilState, useRecoilValue} from 'recoil'
-import {Resizable} from './Resizable'
 import {elementState, selectedElementIdsState, isSelectedState} from './elementState'
 import {Draggable} from './Draggable'
 import {colors} from '../ui/constants'
@@ -53,7 +52,6 @@ export const ElementContainer: React.FC<ElementProps> = ({id, style, children}) 
     const shiftKeyPressed = useShiftKeyPressed()
 
     return (
-        <Resizable id={id}>
             <Container
                 style={{...element.style, ...style}}
                 mouseDown={mouseDown}
@@ -75,6 +73,5 @@ export const ElementContainer: React.FC<ElementProps> = ({id, style, children}) 
                     <InnerContainer>{children}</InnerContainer>
                 </Draggable>
             </Container>
-        </Resizable>
     )
 }
