@@ -8,6 +8,7 @@ import {RecoilRoot} from 'recoil'
 import {CenteredLoading} from './ui/CenteredLoading'
 import {SectionLayout} from './ui/SectionLayout'
 import Editor from './Editor/Editor'
+import Viewer from './Viewer/Viewer'
 
 const AppContainer = styled.div`
     display: flex;
@@ -16,9 +17,9 @@ const AppContainer = styled.div`
     height: 100vh;
 `
 
-
 const App: React.FC = () => (
     <Suspense fallback={<CenteredLoading />}>
+        <Viewer />
         <AppContainer>
             <SectionLayout inserter={<LeftSidebar />} editor={<Editor />} renderer={<Canvas />} />
         </AppContainer>
