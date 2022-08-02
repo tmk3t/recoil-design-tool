@@ -79,7 +79,7 @@ export const SectionLayout = ({
     editor: React.ReactNode
     renderer: React.ReactNode
 }) => {
-    const [layout, setLayout] = useRecoilState(sectionLayoutState)
+    const layout = useRecoilValue(sectionLayoutState)
     const [width, height] = useWindowSize()
 
     return (

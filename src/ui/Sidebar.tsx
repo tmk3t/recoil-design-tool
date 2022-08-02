@@ -5,7 +5,7 @@ import {Title} from './Typography'
 import {InputGroup} from './Input'
 
 export const Sidebar = styled.div`
-    width: 300px;
+    width: 100%;
     height: 100%;
     background-color: ${colors.lightGray};
     padding: 20px;
