@@ -1,10 +1,11 @@
 import MonacoEditor, {Monaco, loader} from '@monaco-editor/react'
 import React, {useEffect, useRef, useState} from 'react'
 import {useRecoilState, useRecoilValue, useSetRecoilState} from 'recoil'
-import {sectionLayoutState} from '../ui/SectionLayout'
+
 import {fileState} from './editorState'
 import * as monaco from 'monaco-editor'
 import {dialogState} from '../Viewer/Viewer'
+import { sectionLayoutState } from '../ui/useLayoutState'
 // type Monaco = typeof monaco
 
 export default function EditorElement({name}: {name: string}) {

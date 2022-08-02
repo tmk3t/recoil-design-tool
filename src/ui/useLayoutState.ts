@@ -32,7 +32,7 @@ export const sectionLayoutState = atom<Layout>({
         },
         editor: {
             position: 'bottomLeft',
-            height: windowHeight / 2,
+            height: (windowHeight / 2)-70,
             width: windowWidth / 2,
         },
         renderer: {
@@ -42,7 +42,7 @@ export const sectionLayoutState = atom<Layout>({
         },
         propertyViewer: {
             position: 'rightSlider',
-            height: windowHeight,
+            height: windowHeight -50,
             width: 50,
         },
     },
