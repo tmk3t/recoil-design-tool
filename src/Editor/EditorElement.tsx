@@ -1,25 +1,28 @@
 import MonacoEditor, {Monaco, loader} from '@monaco-editor/react'
 import React, {useEffect, useRef, useState} from 'react'
 import {useRecoilState, useRecoilValue, useSetRecoilState} from 'recoil'
-import {sectionLayoutState} from '../ui/SectionLayout'
+
 import {fileState} from './editorState'
 import * as monaco from 'monaco-editor'
 import {dialogState} from '../Viewer/Viewer'
+import { sectionLayoutState } from '../ui/useLayoutState'
+import { values } from 'lodash'
 // type Monaco = typeof monaco
 
 export default function EditorElement({name}: {name: string}) {
     const layout = useRecoilValue(sectionLayoutState)
     const [file, setFile] = useRecoilState(fileState(name))
-    const handleChange = (value?: string) => {
-        if (!value) return
-        setFile({...file, value})
+    const handleChange = (v?: string) => {
+        if (!v) return
+        const newValue:string[] = [...file.value, v]
+        setFile({...file, value:newValue})
     }
-    const rendered = `
+    const rendered = [`
 \`\`\`mermaid
 graph TD
 A[Christmas] -->|Get money| B(Go shopping)
 \`\`\`
-    `
+    `]
 
     const [error, setError] = useState('')
     const handleEditorValidation = (markers: monaco.editor.IMarker[]) => {
@@ -79,7 +82,7 @@ A[Christmas] -->|Get money| B(Go shopping)
                 theme="vs-dark"
                 defaultLanguage="typescript"
                 // defaultLanguage="markdown"
-                value={file.value}
+                value={file.value.join()}
                 onChange={handleChange}
                 onValidate={handleEditorValidation}
                 onMount={handleEditorDidMount}

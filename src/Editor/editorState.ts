@@ -10,13 +10,13 @@ export const selectedFileNamesState = atom<string[]>({
     default: [],
 })
 type FileState = {
-    value: string
+    value: string[]
 }
 
 export const fileState = atomFamily<FileState, string>({
     key: 'file',
     default: () => ({
-        value: '//comments',
+        value: ['//comments'],
     }),
 })
 

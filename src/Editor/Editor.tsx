@@ -4,6 +4,7 @@ import {useRecoilValue} from 'recoil'
 import {filesState, selectedFileNamesState} from './editorState'
 import Tab from './Tab'
 import EditorElement from './EditorElement'
+import ExEditorElement from './ExEditorElement'
 
 export default function Editor() {
     const files = useRecoilValue(filesState)
@@ -14,6 +15,7 @@ export default function Editor() {
                 return <Tab name={file} key={`${file}-${index.toString()}`} />
             })}
             <EditorElement name={currentFile[0]} />
+            {/* <ExEditorElement name={currentFile[0]} /> */}
         </>
     )
 }
