@@ -7,7 +7,7 @@ import {GlobalStyles} from './ui/GlobalStyles'
 import {RecoilRoot} from 'recoil'
 import {CenteredLoading} from './ui/CenteredLoading'
 import {SectionLayout} from './ui/SectionLayout'
-import { Delimiters } from './Delimiters'
+import Editor from './Editor/Editor'
 
 const AppContainer = styled.div`
     display: flex;
@@ -16,15 +16,11 @@ const AppContainer = styled.div`
     height: 100vh;
 `
 
-const AppColumns = styled.div`
-    display: flex;
-    flex: 1;
-`
 
 const App: React.FC = () => (
     <Suspense fallback={<CenteredLoading />}>
         <AppContainer>
-            <SectionLayout inserter={<LeftSidebar />} editor={<LeftSidebar />} renderer={<Canvas />} />
+            <SectionLayout inserter={<LeftSidebar />} editor={<Editor />} renderer={<Canvas />} />
         </AppContainer>
     </Suspense>
 )

@@ -23,7 +23,7 @@ export const Canvas: React.FC = () => {
             }}
         >
             {elements.map((element) => {
-                return <Element id={element} />
+                return <Element id={element} key={element} />
             })}
         </CanvasContainer>
     )
