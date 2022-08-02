@@ -1,86 +1,23 @@
-import React, {useCallback, useEffect, useRef} from 'react'
-import {atom, selector, useRecoilCallback, useRecoilState, useRecoilValue} from 'recoil'
-import styled from 'styled-components'
-import {Delimiters} from '../Delimiters'
-import {useGetElementProperty} from '../hooks/useGetElementProperty'
-import {useWindowSize} from '../hooks/useWindowSize'
-import {colors} from './constants'
+import React from 'react'
+import {useRecoilValue} from 'recoil'
 
-// type Delimiter = 'topAndBottom' | 'rightAndLeft'
-type Position = 'topLeft' | 'bottomLeft' | 'topRight' | 'bottomRight'
-type Layout = {
-    windowWidth: number
-    windowHeight: number
-    inserter: {position: Position; height: number; width: number}
-    editor: {position: Position; height: number; width: number}
-    renderer: {position: Position; height: number; width: number}
-    // モーダルにする
-    // propertiesViewer: {position: Position; height: number; width: number}
-}
-// type SectionList = ["inserter", ]
-// export const sectionListState = atom<string[]>({
-//     key: 'sectionListState',
-//     default: [],
-// })
-const windowWidth = window.innerWidth
-const windowHeight = window.innerHeight
-export const sectionLayoutState = atom<Layout>({
-    key: 'sectionLayout',
-    default: {
-        windowWidth: windowWidth,
-        windowHeight: windowHeight,
-        inserter: {
-            position: 'topLeft',
-            height: windowHeight / 2,
-            width: windowWidth / 2,
-        },
-        editor: {
-            position: 'bottomLeft',
-            height: windowHeight / 2,
-            width: 50,
-        },
-        renderer: {
-            position: 'topRight',
-            height: 100,
-            width: 50,
-        },
-    },
-})
+import {HorizontalDelimiter} from './HorizontalDelimiter'
 
-export const useSectionLayout = () => {
-    const [layout, setLayout] = useRecoilState(sectionLayoutState)
-
-    const resizeTopAndBottom = useCallback(
-        (movementY: number) => {
-            const newLayout = {
-                ...layout,
-                inserter: {
-                    ...layout.inserter,
-                    height:  movementY,
-                },
-                editor: {
-                    ...layout.editor,
-                    height: windowHeight - movementY,
-                },
-            }
-            return setLayout(newLayout)
-        },
-        [setLayout, layout],
-    )
-    return {resizeTopAndBottom}
-}
+import {sectionLayoutState} from './useLayoutState'
+import {VerticalDelimiter} from './VerticalDelimiter'
 
 export const SectionLayout = ({
     inserter,
     editor,
     renderer,
+    propertyViewer,
 }: {
     inserter: React.ReactNode
     editor: React.ReactNode
     renderer: React.ReactNode
+    propertyViewer: React.ReactNode
 }) => {
     const layout = useRecoilValue(sectionLayoutState)
-    const [width, height] = useWindowSize()
 
     return (
         <>
@@ -105,7 +42,7 @@ export const SectionLayout = ({
                             {inserter}
                         </div>
                     )}
-                    <Delimiters />
+                    <HorizontalDelimiter />
                     {layout.editor.position === 'bottomLeft' && (
                         <div
                             style={{
@@ -120,27 +57,37 @@ export const SectionLayout = ({
                         </div>
                     )}
                 </div>
-                <div className="cursor-col-resize  border"></div>
+                <VerticalDelimiter />
                 <div
                     style={{
                         display: 'grid',
                         // gridTemplateColumns: `repeat(2, minmax(0, 1fr))`,
-                        width: `${layout.renderer.width}%`,
+                        width: `${layout.renderer.width}px`,
                         height: `100%`,
-                        backgroundColor:"#434343"
+                        backgroundColor: '#434343',
                     }}
                 >
                     {layout.renderer.position === 'topRight' && (
                         <div
                             style={{
-                                // width: layout.renderer.width,
-                                height: `${layout.renderer.height}%`,
+                                height: `${layout.renderer.height}px`,
+                                width: `${layout.renderer.width}px`,
                             }}
                         >
                             {renderer}
                         </div>
                     )}
                 </div>
+                {layout.propertyViewer.position === 'rightSlider' && (
+                    <div
+                        style={{
+                            // width: layout.renderer.width,
+                            height: `${layout.renderer.height}px`,
+                        }}
+                    >
+                        {propertyViewer}
+                    </div>
+                )}
             </div>
         </>
     )

@@ -21,7 +21,7 @@ const App: React.FC = () => (
     <Suspense fallback={<CenteredLoading />}>
         <Viewer />
         <AppContainer>
-            <SectionLayout inserter={<LeftSidebar />} editor={<Editor />} renderer={<Canvas />} />
+            <SectionLayout inserter={<LeftSidebar />} editor={<Editor />} renderer={<Canvas />} propertyViewer={<RightSidebar />} />
         </AppContainer>
     </Suspense>
 )

@@ -1,13 +1,11 @@
 import React, {useCallback, useEffect, useRef} from 'react'
-import Draggable, {DraggableCore} from 'react-draggable'
-import {atom, selector, useRecoilCallback, useRecoilState, useRecoilValue} from 'recoil'
-import styled from 'styled-components'
-import {sectionLayoutState, useSectionLayout} from './ui/SectionLayout'
+import Draggable from 'react-draggable'
+import { useRecoilValue} from 'recoil'
+import { sectionLayoutState, useSectionLayout } from './useLayoutState'
 
-export const Delimiters = () => {
-    const [layout, setLayout] = useRecoilState(sectionLayoutState)
+export const HorizontalDelimiter = () => {
+    const layout = useRecoilValue(sectionLayoutState)
     const {resizeTopAndBottom} = useSectionLayout()
-
     return (
         <>
             <Draggable
@@ -21,7 +19,7 @@ export const Delimiters = () => {
             >
                 <div
                     style={{
-                        width: `${layout.inserter.width}px`,
+                        width: `${layout.inserter.width - 15}px`,
                         // height: '50px',
                     }}
                     className="cursor-row-resize select-none border-t-4 hover:border-t-8 hover:border-purple-800 absolute"
