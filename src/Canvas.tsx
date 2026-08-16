@@ -2,7 +2,7 @@ import React from 'react'
 import styled from 'styled-components'
 import {Element} from './Element/Element'
 import {useRecoilValue, useSetRecoilState} from 'recoil'
-import {elementsState, selectedElementIdsState} from './Element/elementState'
+import {elementIdListState, selectedElementIdsState} from './Element/elementState'
 
 const CanvasContainer = styled.div`
     flex: 1;
@@ -10,7 +10,7 @@ const CanvasContainer = styled.div`
 `
 
 export const Canvas: React.FC = () => {
-    const elements = useRecoilValue(elementsState)
+    const elements = useRecoilValue(elementIdListState)
     const setSelectedElement = useSetRecoilState(selectedElementIdsState)
 
     return (

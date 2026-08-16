@@ -1,5 +1,5 @@
-import {useRecoilCallback, useRecoilState} from 'recoil'
-import {elementsState, elementState, defaultStyle, ElementState} from '../Element/elementState'
+import {useRecoilCallback, useRecoilState, useSetRecoilState} from 'recoil'
+import {elementIdListState, elementState, defaultStyle, ElementState, elementsValueState} from '../Element/elementState'
 import randomMC from 'random-material-color'
 import {getRandomImageUrl} from '../utils'
 import {useId} from 'react'
@@ -9,7 +9,8 @@ import {useId} from 'react'
  * to insert a new Element of a given type.
  */
 export const useInsertElement = () => {
-    const [elements, setElements] = useRecoilState(elementsState)
+    const [elements, setElements] = useRecoilState(elementIdListState)
+    const [el, setEl] = useRecoilState(elementsValueState)
     const newRenderId = useId()
     return useRecoilCallback(
         ({set}) => {
@@ -17,11 +18,13 @@ export const useInsertElement = () => {
                 const newId = elements.length
 
                 setElements((elements) => [...elements, newId])
-
+                // setEl(set)
+                console.log('el:', el);
                 if (type === 'rectangle') {
                     set(elementState(newId), {
                         renderId: newRenderId,
                         type: 'rectangle',
+                        text:"text",
                         style: defaultStyle,
                         color: randomMC.getColor({shades: ['500']}),
                     })

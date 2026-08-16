@@ -9,12 +9,14 @@ import {CenteredLoading} from './ui/CenteredLoading'
 import {SectionLayout} from './ui/SectionLayout'
 import Editor from './Editor/Editor'
 import Viewer from './Viewer/Viewer'
+import {RecoilDevTools} from 'recoil-gear'
 
 const AppContainer = styled.div`
     display: flex;
     flex-direction: column;
     width: 100vw;
     height: 100vh;
+    
 `
 
 const App: React.FC = () => (
@@ -32,6 +34,7 @@ const App: React.FC = () => (
  */
 const Root = () => (
     <RecoilRoot>
+        <RecoilDevTools />
         <App />
         <GlobalStyles />
     </RecoilRoot>

@@ -1,7 +1,7 @@
 import React from 'react'
 
 import {useRecoilValue, useSetRecoilState} from 'recoil'
-import {selectedFileNamesState} from './editorState'
+import {selectedFileNamesState} from './fileState'
 
 export default function Tab({name}: {name: string}) {
     const setFileName = useSetRecoilState(selectedFileNamesState)

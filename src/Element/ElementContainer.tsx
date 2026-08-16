@@ -63,7 +63,6 @@ export const ElementContainer: React.FC<ElementProps> = ({id, style, children}) 
 
                         // Add this element to the selection if shift is pressed
                         if (shiftKeyPressed) return [...ids, id]
-
                         // Otherwise, make this one the only selected element
                         return [id]
                     })

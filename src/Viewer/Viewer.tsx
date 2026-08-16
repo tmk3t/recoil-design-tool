@@ -1,8 +1,10 @@
 import {Dialog, Transition} from '@headlessui/react'
 import React, {Fragment} from 'react'
+import { MdOutlineClose } from 'react-icons/md'
 import {atom, useRecoilState, useRecoilValue} from 'recoil'
-import {fileState, selectedFileNamesState} from '../Editor/editorState'
+import {filesState, fileState, selectedFileNamesState} from '../Editor/fileState'
 import { useWindowSize } from '../hooks/useWindowSize'
+import { Content } from './Content'
 
 export const dialogState = atom({
     key: 'dialog',
@@ -33,8 +35,12 @@ export default function Viewer() {
                     as={Fragment}
                 >
                     <Dialog.Panel>
+                        <button onClick={() => setIsOpen(false)}>
+                            <MdOutlineClose />
+                        </button>
                         <Dialog.Title>{currentFileName}</Dialog.Title>
                         <Dialog.Description>{file.value}</Dialog.Description>
+                        <Content text={file.value} />
                     </Dialog.Panel>
                 </Transition>
             </Dialog>

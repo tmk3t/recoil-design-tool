@@ -1,13 +1,13 @@
 import randomMC from 'random-material-color'
-import {atomFamily, atom, selectorFamily, selector} from 'recoil'
+import {atomFamily, atom, selectorFamily, selector, useRecoilValue} from 'recoil'
 
 /**
  * An atom that stores the IDs of all Elements on the canvas.
  *
  * https://recoiljs.org/docs/api-reference/core/atom
  */
-export const elementsState = atom<number[]>({
-    key: 'elements',
+export const elementIdListState = atom<number[]>({
+    key: 'elementIds',
     default: [],
 })
 
@@ -34,7 +34,7 @@ type ImageState = {
 }
 type ArrowState = {
     type: 'arrow'
-    src:string
+    src: string
 }
 
 export type ElementState = CommonState & (RectangleState | ImageState | ArrowState)
@@ -54,12 +54,32 @@ export const defaultStyle = {
 export const elementState = atomFamily<ElementState, number>({
     key: 'element',
     default: () => ({
-        renderId: "qwerty",
-        text:"graph",
+        renderId: 'qwerty',
+        text: 'graph',
         type: 'rectangle',
         style: defaultStyle,
         color: randomMC.getColor({shades: ['500']}),
     }),
+})
+
+export const elementsState = atom<ElementState[]>({
+    key: "elements",
+    default: []
+})
+export const elementsValueState = selector({
+    key: "elementValues",
+    get: ({ get }) => {
+        return get(elementsState)
+    },
+    set: ({ get, set }) => {
+        const elements: ElementState[] = []
+        const ids = get(elementIdListState)
+        ids.forEach((i) => {
+            const el = get(elementState(i))
+            elements.push(el)
+        })
+        set(elementsState, elements)
+    }
 })
 
 /**
@@ -69,7 +89,6 @@ export const selectedElementIdsState = atom<number[]>({
     key: 'selectedElementId',
     default: [],
 })
-
 
 /**
  * A selector that returns the selected Element's state.
@@ -100,8 +119,10 @@ export const selectedElementState = selector<ElementState | undefined>({
  */
 export const isSelectedState = selectorFamily({
     key: 'isSelected',
-    get: (id: number) => ({get}) => {
-        const selectedElementIds = get(selectedElementIdsState)
-        return selectedElementIds.includes(id)
-    },
+    get:
+        (id: number) =>
+        ({get}) => {
+            const selectedElementIds = get(selectedElementIdsState)
+            return selectedElementIds.includes(id)
+        },
 })
